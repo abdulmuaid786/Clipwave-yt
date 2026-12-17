@@ -1,0 +1,10 @@
+node_modules
+dist
+runtime
+scripts
+tests
+.git
+.env*
+*.cmd
+*.zip
+*.log

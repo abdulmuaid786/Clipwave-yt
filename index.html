@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffdf9" />
+    <meta
+      name="description"
+      content="Save an authorized YouTube video or convert your own file to MP4, WebM, MP3, or M4A with Clipwave."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/sunset.png" />
+    <style>
+      #startup { font: 17px/1.6 system-ui, sans-serif; margin: 15vh auto; max-width: 36rem; padding: 2rem; color: #172235; animation: show 0s 2s both; }
+      #startup h1 { color: #d8381a; }
+      @keyframes show { from { visibility: hidden; } to { visibility: visible; } }
+    </style>
+    <title>Clipwave — YouTube Downloader</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="startup">
+        <h1>Clipwave</h1>
+        <p>Extract the full ZIP and double-click Start-Clipwave.cmd on Windows. The launcher opens this site in your browser.</p>
+        <p>For web hosting, deploy the complete folder as a Docker service. The video tools need the server.</p>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use Clipwave.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

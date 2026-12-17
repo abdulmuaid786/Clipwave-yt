@@ -1,0 +1,36 @@
+CLIPWAVE  |  YouTube downloader
+
+ON YOUR WINDOWS PC
+
+1. Right-click the ZIP, choose Extract All and open the extracted folder.
+2. Double-click Start-Clipwave.cmd. Keep its window open.
+3. Wait for the browser to open. If needed, copy the local address printed in
+   the window. It normally opens http://127.0.0.1:3000.
+
+On the first launch, allow about 235 MB of internet downloads. The launcher
+checks each tool before use. You need a current Windows 10 or 11 x64 PC,
+internet access, and free disk space for the tools and temporary media.
+There is no need to install Docker or edit project files on Windows.
+
+Paste a single video or Shorts link. Select the quality, confirm permission
+and click Download MP4. The file goes to the browser's download folder.
+If the browser blocks the automatic save, click Save again.
+
+Use Ctrl+C in the launcher window to stop Clipwave.
+
+QUALITY AND AVAILABILITY
+
+480p, 720p HD and 1080p60 HD depend on the available source. A 30 fps video
+stays at 30 fps or below. The Windows launcher accepts videos up to 2 hours
+with a 2 GiB limit per input or output file.
+
+Use only videos you are allowed to save. If YouTube asks for verification,
+Clipwave cannot download that video on that network. It never needs your
+YouTube password or browser cookies. You can also convert a file you already
+have using Convert a local file.
+
+HOSTING A WEBSITE
+
+The Windows launcher runs locally. For an online address, use the Docker
+web service included in this folder. See the short hosting guide in README.md.
+Uploading only index.html or the dist folder leaves out the media server.

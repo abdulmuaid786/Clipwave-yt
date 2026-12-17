@@ -1,0 +1,47 @@
+name: clipwave
+services:
+  app:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CLIPWAVE_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      MONGODB_URI: mongodb://mongo:27017/clipwave
+      FILE_TTL_MINUTES: "${FILE_TTL_MINUTES:-15}"
+      MAX_DURATION_SECONDS: "${MAX_DURATION_SECONDS:-3600}"
+      MAX_FILE_MB: "${MAX_FILE_MB:-1024}"
+      JOB_TIMEOUT_SECONDS: "${JOB_TIMEOUT_SECONDS:-1800}"
+      QUEUE_LIMIT: "${QUEUE_LIMIT:-8}"
+      WORKERS: "${WORKERS:-1}"
+      SITE_PASSWORD: "${SITE_PASSWORD:-}"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    read_only: true
+    volumes:
+      - media:/var/lib/clipwave
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=268435456,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [default, data]
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+      - db:/data/db
+    networks: [data]
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","quit(db.adminCommand({ping:1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  db:
+  media:
+networks:
+  data:
+    internal: true
